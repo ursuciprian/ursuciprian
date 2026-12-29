@@ -1,6 +1,6 @@
 # Hi, I'm Ciprian 🐻 👋
 
-I'm a cloud platform architect and cloud engineer based in Iași, Romania, working in financial technology. My background is in production support, networking, and DevOps. These days I spend more time on architecture, but I still write Terraform, build pipelines, and troubleshoot deployments.
+I'm a cloud platform architect based in Iași, Romania, working in financial technology. Alongside cloud architecture, I do hands-on engineering work on AI and LLMs — model serving, RAG pipelines, inference optimization, and evaluation/security tooling. My background is in production support, networking, and DevOps, and I still write Terraform, build pipelines, and troubleshoot deployments.
 
 I like a good architecture diagram. I like it even more when it matches what's actually deployed.
 
