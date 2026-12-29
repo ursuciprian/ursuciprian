@@ -16,19 +16,22 @@ I help design and run an AWS platform spanning more than 60 accounts. My work in
 
 I've also worked across Azure, Kubernetes, ECS, and on-premises environments. I enjoy the planning and design work, but I want to see it through to a working deployment.
 
-## GenAI and model serving
+## Model serving, RAG, and AI security
 
-I'm involved in GenAI projects from planning and deployment through to serving and tuning open-weight models. The goal is to support multiple agents and teams with good response times and enough capacity to handle concurrent requests.
+Alongside cloud platform work, I build and optimize self-hosted LLM infrastructure, RAG pipelines, and evaluation gates for open-weight models. The goal is to serve multiple agents and engineering workflows with predictable latency, high concurrency, and verifiable output quality.
 
-I work on prompt processing (PP), token generation (TG), and concurrency, testing the tradeoffs between throughput, latency, memory use, and correctness. That includes SGLang, vLLM, quantization, speculative decoding, prefix caching, and multi-node serving.
+I spend a lot of time on prompt processing (PP), token generation (TG), KV-cache behavior, and concurrency tradeoffs across **vLLM**, **SGLang**, and **DeepInfer** — testing `NVFP4`/`FP8` quantization, multi-token prediction (MTP), speculative decoding, prefix caching, and multi-node tensor parallelism, paired with prompt-injection and PII redaction gates so fast throughput doesn't come at the expense of correctness or security.
 
-A lot of my hands-on testing runs on two NVIDIA DGX Sparks. “Just one more benchmark” has become an unreliable estimate of when I'll finish.
+Most of my hands-on testing runs on two NVIDIA DGX Sparks and an RTX 5090 (Blackwell). “Just one more benchmark” has become an unreliable estimate of when I'll finish.
 
 ## Projects
 
-- [Qwen3.8-Flash-Next on two DGX Sparks](https://github.com/ursuciprian/qwen3.8-flash-next-dgx-spark-tp-2): SGLang and vLLM serving recipes with benchmark results for different workloads.
-- [DeepSeek-v4-Flash on DGX Spark](https://github.com/ursuciprian/DeepSeek-v4-Flash-DSpark-DGX-Spark-TP2): a DSpark setup across two nodes.
-- [GLM-5.3-Flash on two DGX Sparks](https://github.com/ursuciprian/GLM-5.3-Flash-2x-DGX-Spark): local model serving experiments.
+- [rai-lab](https://github.com/ursuciprian/rai-lab) ([HF Leaderboard](https://huggingface.co/spaces/ursuciprian/rai-eval-sec-leaderboard)): Romanian LLM evaluation and AI security suite (100 prompt-injection, GDPR/EU AI Act PII redaction, and reasoning probes × 3 runs + 108 diacritics pairs), Blackwell `vLLM` serving benchmarks, and 3-seed tokenizer/pretraining ablations.
+- [Qwen4-35B-A3B on RTX 5090](https://github.com/ursuciprian/qwen4-35b-a3b-rtx-5090) and [DGX Spark](https://github.com/ursuciprian/qwen4-35b-a3b-dgx-spark): Blackwell (`sm_120a` / `sm_121a`) NVFP4 serving recipes with MTP and DFlash2 speculative decoding, measured throughput, and quality gates.
+- [Qwen3.8-Flash-Next on two DGX Sparks (`TP=2`)](https://github.com/ursuciprian/qwen3.8-flash-next-dgx-spark-tp-2) and [one DGX Spark (`TP=1`)](https://github.com/ursuciprian/qwen3.8-flash-next-1x-dgx-spark): `vLLM` (`b12x`) and `SGLang` serving recipes with 4-token MTP and workload benchmarks.
+- [DeepSeek-V4.1-Flash-1017 on two DGX Sparks](https://github.com/ursuciprian/DeepSeek-V4.1-Flash-1017-2x-DGX-Spark): `TP=2` serving over ConnectX-7 with DSpark drafts and NVMe Engram offloading.
+- [reflex](https://github.com/ursuciprian/reflex): pre-execution risk and prompt-injection gate for AI coding agents.
+- [hybrid-cls-v2](https://github.com/ursuciprian/hybrid-cls-v2): efficient KV-cache and fast-weight prefill experiments for coding and language workloads.
 - [access-core](https://github.com/ursuciprian/access-core): a self-service VPN access and operations portal for OpenVPN.
 
 I'm also building BenchTTY, a terminal UI for inference benchmarks and GPU telemetry, and working on tools that give coding agents access to session history, notes, and code graphs. Repeating a three-hour investigation is a poor use of anyone's afternoon.
@@ -37,4 +40,4 @@ I'm also building BenchTTY, a terminal UI for inference benchmarks and GPU telem
 
 Happy to compare notes on cloud platforms, model serving, or something you've built.
 
-[LinkedIn](https://www.linkedin.com/in/ciprian-ursu) · [X](https://twitter.com/cipursu)
+[Hugging Face](https://huggingface.co/ursuciprian) · [LinkedIn](https://www.linkedin.com/in/ciprian-ursu) · [X](https://twitter.com/cipursu)
